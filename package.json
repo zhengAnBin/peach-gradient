@@ -1,6 +1,7 @@
 {
   "name": "peach-gradient",
   "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {
     "build": "node build.mjs",

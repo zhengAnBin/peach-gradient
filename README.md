@@ -36,3 +36,9 @@ npm run build
 ```
 
 `demo.tsx` 和 `demo.html` 是预览页源码。构建后将 `docs/index.html` 和源码一起提交并推送到 `main`，再运行 `npm run deploy`。脚本将已提交的 `docs/` 内容同步到 `gh-pages` 分支根目录，GitHub Pages 会自动部署该分支。只推送 `main` 不会更新线上页面。
+
+## 许可证
+
+本项目的原创代码和文档采用 [MIT + No Capture 1.1](./LICENSE)（`LicenseRef-MITNC-1.1`），版权归 zhengAnBin 所有。该许可证允许符合条件的使用者商用，但对第 2 条定义的排除对象及相关用途设有限制。它不是标准 MIT 许可证，也不是 OSI 认可的开源许可证。
+
+复制或分发组件时，请保留文件中的版权声明、许可证标识和完整条款。React、React DOM 和 Scheduler 等第三方依赖仍遵循各自的许可证。
