@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "typecheck": "tsc --noEmit --jsx react --strict --target es2020 --module esnext --moduleResolution bundler PeachGradient.tsx demo.tsx"
+    "typecheck": "tsc --noEmit --jsx react --strict --target es2020 --module esnext --moduleResolution bundler PeachGradient.tsx demo.tsx",
+    "deploy": "node deploy.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

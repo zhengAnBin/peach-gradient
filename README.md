@@ -35,4 +35,4 @@ npm run typecheck
 npm run build
 ```
 
-`demo.tsx` 和 `demo.html` 是预览页源码。构建后将 `docs/index.html` 一起提交，GitHub Pages 发布目录为 `/docs`。
+`demo.tsx` 和 `demo.html` 是预览页源码。构建后将 `docs/index.html` 和源码一起提交并推送到 `main`，再运行 `npm run deploy`。脚本将已提交的 `docs/` 内容同步到 `gh-pages` 分支根目录，GitHub Pages 会自动部署该分支。只推送 `main` 不会更新线上页面。
