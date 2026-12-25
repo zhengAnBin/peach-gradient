@@ -4,7 +4,30 @@ body{margin:0;background:#fdfdfd;color:#423730;font-family:system-ui,sans-serif}
 .idle:not(:has(:focus-visible)):not(:hover){opacity:0;pointer-events:none}
 button,label{font:500 14px system-ui;cursor:pointer;background:none;color:inherit;border:0;border-radius:23px;display:flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0;position:relative}
 button:hover,label:hover{background:#a6591f0d}.speed{width:53px;font-variant-numeric:tabular-nums}i{height:20px;width:1px;background:#60331624;margin:0 4px}label{gap:9px;padding:0 10px;font:13px Menlo,monospace}span{width:20px;height:20px;box-shadow:inset 0 0 0 1px #60331615;border-radius:50%}input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}label:has(:focus-visible){outline:2px solid}
-</style></head><body><main id="root"></main><script>(()=>{var sd=Object.create;var V0=Object.defineProperty;var Sd=Object.getOwnPropertyDescriptor;var Td=Object.getOwnPropertyNames;var Ed=Object.getPrototypeOf,rd=Object.prototype.hasOwnProperty;var pt=(l,t)=>()=>{try{return t||l((t={exports:{}}).exports,t),t.exports}catch(u){throw t=0,u}};var bd=(l,t,u,a)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of Td(t))!rd.call(l,n)&&n!==u&&V0(l,n,{get:()=>t[n],enumerable:!(a=Sd(t,n))||a.enumerable});return l};var Yf=(l,t,u)=>(u=l!=null?sd(Ed(l)):{},bd(t||!l||!l.__esModule?V0(u,"default",{value:l,enumerable:!0}):u,l));var P0=pt(N=>{"use strict";/**
+</style></head><body><main id="root"></main><script>/*! react, react-dom, scheduler
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+(()=>{var sd=Object.create;var V0=Object.defineProperty;var Sd=Object.getOwnPropertyDescriptor;var Td=Object.getOwnPropertyNames;var Ed=Object.getPrototypeOf,rd=Object.prototype.hasOwnProperty;var pt=(l,t)=>()=>{try{return t||l((t={exports:{}}).exports,t),t.exports}catch(u){throw t=0,u}};var bd=(l,t,u,a)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of Td(t))!rd.call(l,n)&&n!==u&&V0(l,n,{get:()=>t[n],enumerable:!(a=Sd(t,n))||a.enumerable});return l};var Yf=(l,t,u)=>(u=l!=null?sd(Ed(l)):{},bd(t||!l||!l.__esModule?V0(u,"default",{value:l,enumerable:!0}):u,l));var P0=pt(N=>{"use strict";/**
  * @license React
  * react.production.js
  *
@@ -70,5 +93,125 @@ void main() {
   float noise = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
   fragColor = vec4(rgb + (noise - 0.5) / 255.0, 1.0);
 }`;function od(l,t){return/^#[\da-f]{6}$/i.test(l)?l:/^#[\da-f]{3}$/i.test(l)?l.replace(/[\da-f]/gi,"$&$&"):t}function vd(l){let t=parseInt(l.slice(1),16);return[(t>>16)/255,(t>>8&255)/255,(t&255)/255]}function yd(l){let t=l.createProgram();if(!t)return null;for(let[o,m]of[[l.VERTEX_SHADER,w3],[l.FRAGMENT_SHADER,W3]]){let s=l.createShader(o);if(!s)return l.deleteProgram(t),null;l.shaderSource(s,m),l.compileShader(s),l.attachShader(t,s),l.deleteShader(s)}if(l.linkProgram(t),!l.getProgramParameter(t,l.LINK_STATUS))return console.warn("PeachGradient:",l.getProgramInfoLog(t)),l.deleteProgram(t),null;l.useProgram(t);let u=o=>l.getUniformLocation(t,o),a=u("spot[0]"),n=u("base"),e=u("tint"),f=Kn.flatMap(([o,m,s])=>{let y=Math.cos(s),h=Math.sin(s);return[y/o,-h/m,h/o,y/m]});l.uniformMatrix2fv(u("axes[0]"),!1,f);let i=new Float32Array(Kn.length*3),c=new Float32Array(6);return{colors(o,m){l.uniform3fv(n,vd(o)),l.uniform3fv(e,vd(m))},draw(o){for(let m=0;m<3;m++){let s=o*2*Math.PI*(m+1);c[2*m]=Math.sin(s),c[2*m+1]=Math.cos(s)}for(let m=0;m<Kn.length;m++){let s=Kn[m];for(let y=0;y<3;y++){let h=s[3+y];for(let E=0;E<c.length;E++)h+=c[E]*s[6+3*E+y];i[m*3+y]=h}}l.uniform3fv(a,i),l.drawArrays(l.TRIANGLES,0,3)},dispose(){l.useProgram(null),l.deleteProgram(t)}}}function F3(l){let t=l.getContext("webgl2",{antialias:!1,depth:!1,alpha:!0});if(!t)return null;let u=yd(t),a=window.matchMedia("(prefers-reduced-motion: reduce)"),n={bg:X0,fg:Q0,speed:1,reduce:!0},e=0,f=0,i=0,c=!0;function o(O){u&&(i&&(e=(e+(O-i)*n.speed/J3)%1),i=O,u.draw(e),f=requestAnimationFrame(o))}function m(){cancelAnimationFrame(f),i=0,!(!u||!c||document.hidden||!l.width||!l.height)&&(n.progress!==void 0&&(e=n.progress%1),u.colors(n.bg,n.fg),u.draw(e),n.progress===void 0&&n.speed&&!(n.reduce&&a.matches)&&(f=requestAnimationFrame(o)))}function s(){if(!t)return;let O=l.clientWidth,d=l.clientHeight,v=Math.min(window.devicePixelRatio||1,1280/Math.max(O,d,1));l.width=Math.round(O*v),l.height=Math.round(d*v),t.viewport(0,0,l.width,l.height),m()}function y(O){O.preventDefault(),cancelAnimationFrame(f),u=null}function h(){t&&(u=yd(t)),s()}let E=new ResizeObserver(s),b=new IntersectionObserver(([O])=>{c=O.isIntersecting,m()});return E.observe(l),b.observe(l),document.addEventListener("visibilitychange",m),a.addEventListener("change",m),l.addEventListener("webglcontextlost",y),l.addEventListener("webglcontextrestored",h),s(),{update(O){n=O,m()},dispose(){cancelAnimationFrame(f),E.disconnect(),b.disconnect(),document.removeEventListener("visibilitychange",m),a.removeEventListener("change",m),l.removeEventListener("webglcontextlost",y),l.removeEventListener("webglcontextrestored",h),u?.dispose()}}}function $3({color:l=Q0,baseColor:t=X0,speed:u=1,paused:a=!1,progress:n,respectReducedMotion:e=!0,className:f,style:i}){let c=Su.useRef(null),o=Su.useRef(null),m=od(t,X0),s=od(l,Q0);return Su.useEffect(()=>{if(!c.current)return;let y=F3(c.current);return o.current=y,()=>{y?.dispose(),o.current=null}},[]),Su.useEffect(()=>{o.current?.update({bg:m,fg:s,speed:a?0:u,progress:n,reduce:e})},[m,s,u,a,n,e]),Su.createElement("canvas",{ref:c,"aria-hidden":"true",className:f,style:{position:"absolute",inset:0,display:"block",width:"100%",height:"100%",pointerEvents:"none",background:`radial-gradient(ellipse 66% 38% at 14% -13%, ${s} 30%, transparent 100%),
-        radial-gradient(ellipse 76% 74% at 100% 118%, ${s} 68%, transparent 100%), ${m}`,...i}})}var md=$3;var dd="#f9caae",p0=[.25,.5,1,1.5,2];function I3(){let[l,t]=j.useState(dd),[u,a]=j.useState(1),[n,e]=j.useState(matchMedia("(prefers-reduced-motion: reduce)").matches),[f,i]=j.useState(!1);j.useEffect(()=>{let o;function m(){i(!1),clearTimeout(o),o=window.setTimeout(()=>i(!0),2800)}function s(y){y.code==="Space"&&y.target===document.body&&(y.preventDefault(),e(h=>!h)),y.key==="Escape"?(document.activeElement?.blur(),i(!0)):m()}return m(),window.addEventListener("keydown",s),window.addEventListener("pointermove",m),window.addEventListener("pointerdown",m),()=>{clearTimeout(o),window.removeEventListener("keydown",s),window.removeEventListener("pointermove",m),window.removeEventListener("pointerdown",m)}},[]);let c=n?"\u64AD\u653E":"\u6682\u505C";return j.createElement(j.Fragment,null,j.createElement(md,{speed:u,color:l,paused:n,respectReducedMotion:!1}),j.createElement("div",{role:"group","aria-label":"\u9884\u89C8\u63A7\u5236",className:f?"bar idle":"bar"},j.createElement("button",{"aria-label":c,title:c,onClick:()=>e(!n)},j.createElement("svg",{viewBox:"0 0 20 20",width:"19",height:"19",fill:"currentColor"},n?j.createElement("path",{d:"M5 3 Q5 1.9 6.1 2.6 L17 9.2 Q18.2 10 17 10.8 L6.1 17.4 Q5 18.1 5 17Z"}):j.createElement(j.Fragment,null,j.createElement("rect",{x:"4.7",y:"3.3",width:"3.7",height:"13.4",rx:"1"}),j.createElement("rect",{x:"11.6",y:"3.3",width:"3.7",height:"13.4",rx:"1"})))),j.createElement("button",{className:"speed",title:"\u5207\u6362\u901F\u5EA6","aria-label":"\u5207\u6362\u901F\u5EA6",onClick:()=>a(p0[(p0.indexOf(u)+1)%p0.length])},u,"\xD7"),j.createElement("i",null),j.createElement("label",{title:"\u66F4\u6362\u6E10\u53D8\u989C\u8272"},j.createElement("span",{style:{background:l}}),l.toUpperCase(),j.createElement("input",{type:"color","aria-label":"\u6E10\u53D8\u989C\u8272",value:l,onChange:o=>t(o.target.value)})),j.createElement("button",{title:"\u6062\u590D\u9ED8\u8BA4","aria-label":"\u6062\u590D\u9ED8\u8BA4",onClick:()=>{t(dd),a(1),e(!1)}},j.createElement("svg",{width:"19",height:"19",viewBox:"0 0 24 24",stroke:"currentColor",strokeWidth:"1.7",fill:"none",strokeLinecap:"round",strokeLinejoin:"round"},j.createElement("path",{d:"M3.5 4v5h5M4 9a8.4 8.4 0 1 1 .35 7"})))))}(0,hd.createRoot)(document.getElementById("root")).render(j.createElement(I3,null));})();
+        radial-gradient(ellipse 76% 74% at 100% 118%, ${s} 68%, transparent 100%), ${m}`,...i}})}var md=$3;/*!
+MIT + No Capture License (MITNC-1.1)
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+Source-Available License (Not OSI Open Source)
+
+Copyright (c) 2026 zhengAnBin
+
+Subject to the exclusions and conditions below (including Section 2(e)),
+permission is hereby granted, free of charge, to any person or entity
+other than an Excluded Party obtaining a copy of this software, source
+code, research, prose, documentation, benchmarks, datasets, weights,
+configurations, and associated files (the "Work"), to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell the Work.
+
+1. NOTICE, CMI, AND FLOW-DOWN. Every copy or substantial portion of the
+Work must keep the above copyright notice, this entire license (including
+Sections 1 and 2), the SPDX identifier, and any attribution or
+rights-management identifier the author links to this license. Where
+protected as copyright management information (17 U.S.C. § 1202(c)) or
+electronic rights-management information, none of it may be removed or
+altered in copying, scraping, ingestion, or distribution. "Covered
+Artifact" means the Work, any substantial portion or direct modification
+of it, and any dataset, synthetic training corpus, benchmark, or
+fine-tuned weights incorporating or derived from it (not independent
+third-party material or unrelated end-user apps in ordinary commerce).
+Redistributed or sublicensed Covered Artifacts remain subject to this
+license. Grants under this license to Excluded Parties are void.
+
+2. NO CAPTURE EXCLUSION AND RESERVATION OF RIGHTS. This Section limits the
+grant. All text and data mining rights are expressly reserved (including
+EU Directive 2019/790 Art. 4(3) and equivalent laws worldwide) and
+licensed only to non-Excluded parties, except as non-waivable law
+requires. No copyright, patent, database, or other right is granted to an
+Excluded Party, absent written terms with the copyright holder.
+(a) Excluded Party. Any public or private entity whose Controlled Group
+trains, post-trains, or commissions a general-purpose or foundation AI
+model on publicly available third-party works (directly or via base models
+or synthetic data) and, for that model, its family, or successors:
+(i) Asymmetric Research Restriction: offers a public model that blocks or
+materially degrades lawful scientific, software, defensive security, or
+AI/ML research (including pretraining, architecture, tokenizer, optimizer,
+or scaling) by policy, classifier, or capability cap, while keeping an
+internal or privileged model free of that restriction or cap; or
+(ii) Asymmetric VIP Gating: externally offers or deploys a general-purpose
+frontier model or capability tier to an invitation-only, discretionarily
+vetted, government-selected, or exclusive partner group, but withholds
+substantially equivalent capabilities from the public on practically
+obtainable, non-discriminatory published terms ("Public Terms").
+"Controlled Group" means the entity, its predecessors, assignors,
+successors and assigns, any entity controlling, controlled by, or under
+common control with it (by majority voting ownership or power to direct
+management or policies), and any coordinating joint venture or funded
+proxy. Excluded Parties also include (A) officers, directors, employees,
+contractors, and agents, solely while acting for such a Controlled Group;
+and (B) any third-party cloud distributor, marketplace, or hosting
+intermediary, solely while and to the extent it hosts, fine-tunes,
+evaluates, operates, or commercially distributes a model or service whose
+restriction or gating triggers Section 2(a)(i) or 2(a)(ii) for an Excluded
+Party, or supplies it training or evaluation data (never its unrelated
+products, open-source teams, or non-Excluded customer workloads).
+(b) Safe Harbors. Conduct as to a model does not trigger Section 2(a) if
+the Controlled Group (i) publicly releases unrestricted weights of the
+uncapped or gated model (or a substantially equivalent one) for public use
+and research. Nor is an entity excluded solely for: (ii) narrow safeguards
+strictly against unlawful acts, CSAM, non-consensual intimate imagery,
+CBRN weapons, or unauthorized active cyberattacks or malware, never as a
+pretext for Section 2(a) conduct; (iii) mandatory sanctions, export
+controls, or binding law; (iv) one non-commercial pre-release testing,
+red-teaming, or rollout window of up to 90 consecutive days from earliest
+external access across a model family, not reset by renaming or
+relaunching, after which the model goes generally available, open-weight,
+or is permanently withdrawn; (v) for Section 2(a)(ii) only, strictly
+internal models, non-commercial academic peer-review checkpoints up to 180
+days before publication, bespoke single-client vertical models trained
+predominantly on that client's proprietary data, or narrow single-domain
+defensive cyber or bio vetting programs, while the Controlled Group's
+general-purpose frontier models stay available on Public Terms; or (vi)
+Public Terms pricing, usage quotas, or objective capacity waitlists.
+(c) Excluded Uses. All reservable rights are reserved against any Excluded
+Party, and any crawler, pipeline, harness, model, or service run by or for
+one, to access, copy, scrape, ingest, train, post-train, reinforce,
+distill, evaluate, benchmark, generate synthetic data from, modify,
+distribute, or use any Covered Artifact for any purpose ("Excluded Uses").
+(d) No Pass-Through; Independent Users; Good Faith. No licensee or data
+intermediary may sublicense, transfer, sell, curate, or knowingly supply a
+Covered Artifact for use by an Excluded Party; mere public hosting is not
+a breach. Notwithstanding any other provision of this license, an
+independent non-Excluded licensee may send any Covered Artifact to any
+third-party AI service for its own non-Excluded purposes, and that service
+may only perform ephemeral session-scoped inference, transient prompt
+caching, and legally required security and abuse logging strictly for that
+licensee (transient tokenized caches need not retain notices). No right is
+granted to that service, including via its terms of service, to retain it
+beyond that scope or for any other Excluded Use. Non-Excluded licensees
+are not in breach for good-faith dealings with a party not publicly
+announced as an Excluded Party, absent actual knowledge or written notice.
+(e) Status Flip, Exit Ramp, Termination, Severability. On becoming an
+Excluded Party, an entity's rights end immediately and prospectively: no
+rights in later versions and no new or continuing Excluded Use on any
+copy, though its earlier compliant artifacts do not retroactively
+infringe. It and every member of its Controlled Group, including
+later-formed ones, stay excluded (within any Section 2(a)(A)-(B) limit)
+until 30 consecutive days of publicly verifiable cure of all triggering
+conduct (e.g., satisfying Section 2(b)(i)); a Section 2(a)(B) intermediary
+is cured 30 consecutive days after ceasing the covered activity, or when
+its principal completes its cure; prospective rights then resume
+automatically, without excusing prior infringement or overriding an
+uncured breach termination. Any breach of Section 1 or 2 ends the
+breaching party's rights; a non-Excluded licensee curing an unintentional
+breach within 30 days of written notice is reinstated. Compliant
+downstream recipients are unaffected. If any term is unenforceable, the
+rest survives and no right passes to any Excluded Party, as far as lawful.
+
+3. DISCLAIMER. THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE
+OR OTHER DEALINGS IN THE WORK.
+*/var dd="#f9caae",p0=[.25,.5,1,1.5,2];function I3(){let[l,t]=j.useState(dd),[u,a]=j.useState(1),[n,e]=j.useState(matchMedia("(prefers-reduced-motion: reduce)").matches),[f,i]=j.useState(!1);j.useEffect(()=>{let o;function m(){i(!1),clearTimeout(o),o=window.setTimeout(()=>i(!0),2800)}function s(y){y.code==="Space"&&y.target===document.body&&(y.preventDefault(),e(h=>!h)),y.key==="Escape"?(document.activeElement?.blur(),i(!0)):m()}return m(),window.addEventListener("keydown",s),window.addEventListener("pointermove",m),window.addEventListener("pointerdown",m),()=>{clearTimeout(o),window.removeEventListener("keydown",s),window.removeEventListener("pointermove",m),window.removeEventListener("pointerdown",m)}},[]);let c=n?"\u64AD\u653E":"\u6682\u505C";return j.createElement(j.Fragment,null,j.createElement(md,{speed:u,color:l,paused:n,respectReducedMotion:!1}),j.createElement("div",{role:"group","aria-label":"\u9884\u89C8\u63A7\u5236",className:f?"bar idle":"bar"},j.createElement("button",{"aria-label":c,title:c,onClick:()=>e(!n)},j.createElement("svg",{viewBox:"0 0 20 20",width:"19",height:"19",fill:"currentColor"},n?j.createElement("path",{d:"M5 3 Q5 1.9 6.1 2.6 L17 9.2 Q18.2 10 17 10.8 L6.1 17.4 Q5 18.1 5 17Z"}):j.createElement(j.Fragment,null,j.createElement("rect",{x:"4.7",y:"3.3",width:"3.7",height:"13.4",rx:"1"}),j.createElement("rect",{x:"11.6",y:"3.3",width:"3.7",height:"13.4",rx:"1"})))),j.createElement("button",{className:"speed",title:"\u5207\u6362\u901F\u5EA6","aria-label":"\u5207\u6362\u901F\u5EA6",onClick:()=>a(p0[(p0.indexOf(u)+1)%p0.length])},u,"\xD7"),j.createElement("i",null),j.createElement("label",{title:"\u66F4\u6362\u6E10\u53D8\u989C\u8272"},j.createElement("span",{style:{background:l}}),l.toUpperCase(),j.createElement("input",{type:"color","aria-label":"\u6E10\u53D8\u989C\u8272",value:l,onChange:o=>t(o.target.value)})),j.createElement("button",{title:"\u6062\u590D\u9ED8\u8BA4","aria-label":"\u6062\u590D\u9ED8\u8BA4",onClick:()=>{t(dd),a(1),e(!1)}},j.createElement("svg",{width:"19",height:"19",viewBox:"0 0 24 24",stroke:"currentColor",strokeWidth:"1.7",fill:"none",strokeLinecap:"round",strokeLinejoin:"round"},j.createElement("path",{d:"M3.5 4v5h5M4 9a8.4 8.4 0 1 1 .35 7"})))))}(0,hd.createRoot)(document.getElementById("root")).render(j.createElement(I3,null));})();
 </script></body></html>
